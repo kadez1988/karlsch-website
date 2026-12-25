@@ -7,6 +7,7 @@ $index = [IO.File]::ReadAllText("$root\index.html")
 $head = [regex]::Match($index, '(?s)^.*?</head>').Value
 $nav = [regex]::Match($index, '(?s)<!-- ===== NAV ===== -->.*?</header>').Value
 $foot = [regex]::Match($index, '(?s)<!-- ===== FOOTER ===== -->.*?</footer>').Value
+$golf = [regex]::Match($index, '(?s)<!-- ===== GOLF POP-UP ===== -->.*?</script>').Value
 
 # Ankerlinks der Startseite zeigen von den Unterseiten auf die Startseite
 $fix = { param($s) [regex]::Replace($s, 'href="#(top)?', { param($m) if ($m.Groups[1].Value) { 'href="/' } else { 'href="/#' } }) }
@@ -36,7 +37,7 @@ foreach ($p in $pages.Keys) {
   $h = $head -replace '(?s)<title>.*?</title>', "<title>$($pages[$p]) — Karl Schedlberger</title>"
   $h = $h -replace '(?s)<meta name="description"[^>]*>', ''
   $h = $h.Replace('</head>', $extraCss)
-  $html = "$h`n<body>`n$nav`n<main class=""legal""><div class=""wrap"">`n$content</div></main>`n$foot`n</body>`n</html>`n"
+  $html = "$h`n<body>`n$nav`n<main class=""legal""><div class=""wrap"">`n$content</div></main>`n$foot`n$golf`n</body>`n</html>`n"
   New-Item -ItemType Directory -Force "$root\$p" | Out-Null
   [IO.File]::WriteAllText("$root\$p\index.html", $html, $utf8)
   "gebaut: /$p/"
