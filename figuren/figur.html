@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figur</title>
+<style>
+  /* Einbettung ohne Bedienleiste: nur die Bühne, im KarlSch-CI eingefärbt. */
+  html, body { margin: 0; background: transparent; overflow: hidden; }
+  svg { display: block; width: 100%; height: 100%; }
+  #stage { width: 100%; }
+  :root { --hairline-plate: #3f1d19; --hairline-edge: #E0DDD8; --hairline-mid: #a8918b; --hairline-lo: #6e4a44; --hairline-hi: #EA591E; --hairline-stroke: 1.2; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="kernel.js"></script>
+<script>
+  // Ein schlanker Gastgeber: macht die Bühne wie das Paket, ohne Regler und Texte.
+  window.hairline = (figure) => {
+    const stage = document.getElementById("stage");
+    HL.inject(document);
+    stage.setAttribute("data-hairline", figure.name);
+    stage.setAttribute("role", "img");
+    stage.setAttribute("aria-label", figure.means);
+    const svg = HL.mk("svg", { viewBox: "0 0 400 320", "aria-hidden": "true" }, stage);
+    const read = { textContent: "" };
+    figure.mount({ stage, svg, read }, figure.range[1]);
+  };
+  const name = new URLSearchParams(location.search).get("name");
+  if (["waage", "liquiditaet", "band"].includes(name)) {
+    const s = document.createElement("script");
+    s.src = name + ".js";
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>
