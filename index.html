@@ -206,6 +206,16 @@
   .foot-brand .brand { margin-bottom:14px; }
   .foot-brand p { color:var(--ks-cream-dim); font-size:14.5px; }
   .foot-col h4 { font-size:15px; font-weight:600; color:var(--ks-cream-dim); margin-bottom:12px; }
+  .foot-link { display:block; background:none; border:0; padding:0; font:inherit; font-size:15px; color:var(--ks-cream); opacity:.8; margin-bottom:10px; cursor:pointer; text-align:left; transition:opacity .2s, color .2s; }
+  .foot-link:hover { opacity:1; color:var(--ks-orange); }
+  .foot-link:focus-visible, .golf-btn:focus-visible, .golf-close:focus-visible { outline:2px solid var(--ks-orange); outline-offset:3px; }
+  dialog.golf { max-width:440px; width:calc(100% - 40px); border:1px solid rgba(224,221,216,.14); border-radius:18px; padding:32px 28px 28px; background:var(--ks-brown-soft); color:var(--ks-cream); }
+  dialog.golf::backdrop { background:rgba(20,8,6,.7); }
+  .golf h3 { font-size:22px; font-weight:700; margin:0 28px 12px 0; line-height:1.25; }
+  .golf p { color:var(--ks-cream-dim); font-size:16px; line-height:1.6; margin-bottom:22px; }
+  .golf-btn { display:inline-block; background:var(--ks-orange); color:#fff; font-weight:700; padding:12px 22px; border-radius:999px; transition:background .2s; }
+  .golf-btn:hover { background:#ff6a2c; }
+  .golf-close { position:absolute; top:14px; right:16px; background:none; border:0; color:var(--ks-cream-dim); font-size:26px; line-height:1; cursor:pointer; padding:4px; }
   .foot-col a { display:block; color:var(--ks-cream); opacity:.8; font-size:15px; margin-bottom:10px; transition:opacity .2s, color .2s; }
   .foot-col a:hover { opacity:1; color:var(--ks-orange); }
   .foot-bottom { border-top:1px solid rgba(224,221,216,.1); padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; color:var(--ks-cream-dim); font-size:13.5px; }
@@ -480,9 +490,10 @@
       </div>
       <div class="foot-col">
         <h4>Mehr</h4>
-        <a href="#">Golf-Community</a>
-        <a href="#">Impressum</a>
-        <a href="#">Datenschutz</a>
+        <button type="button" class="foot-link" data-open-golf>Golf-Community</button>
+        <a href="/impressum/">Impressum</a>
+        <a href="/datenschutz/">Datenschutz</a>
+        <a href="/agb/">AGB</a>
       </div>
       <div class="foot-col">
         <h4>Kontakt</h4>
@@ -498,5 +509,21 @@
   </div>
 </footer>
 
+<!-- ===== GOLF POP-UP ===== -->
+<dialog class="golf" id="golf" aria-labelledby="golf-title">
+  <button type="button" class="golf-close" data-close-golf aria-label="Schließen">×</button>
+  <h3 id="golf-title">Golf-Community: 2 gegen 2 Scramble</h3>
+  <p>Unternehmer und alle, die Spaß am Golf haben, spielen ungezwungen zu viert, in und um Wien. Jedes HCP spielt mit. Organisiert wird alles in unserer WhatsApp-Community.</p>
+  <!-- WHATSAPP-LINK: Einladungslink der Community hier eintragen -->
+  <a class="golf-btn" href="#" target="_blank" rel="noopener">Zur WhatsApp-Community</a>
+</dialog>
+<script>
+  (function(){
+    var d=document.getElementById('golf'); if(!d||!d.showModal) return;
+    document.querySelectorAll('[data-open-golf]').forEach(function(b){ b.addEventListener('click',function(){ d.showModal(); }); });
+    d.querySelector('[data-close-golf]').addEventListener('click',function(){ d.close(); });
+    d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+  })();
+</script>
 </body>
 </html>

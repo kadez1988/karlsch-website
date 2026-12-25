@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Datenschutzerklärung — Karl Schedlberger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Early Sans über Adobe Fonts, dasselbe Kit wie auf karlsch.at (lizenziert über Adobe) -->
+<link rel="stylesheet" href="https://use.typekit.net/ufk0abh.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ks-orange:#EA591E; --ks-orange-deep:#8B2E10;
+    --ks-brown:#331613; --ks-brown-soft:#3f1d19;
+    --ks-cream:#E0DDD8; --ks-cream-dim:rgba(224,221,216,.72);
+    --font:'early-sans-variable','Inter','Helvetica Neue',Arial,sans-serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:var(--font); color:var(--ks-cream); background:var(--ks-brown); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 28px; }
+  section { position:relative; }
+
+  /* ---------- HEADER ---------- */
+  header.nav {
+    position:sticky; top:0; z-index:50;
+    background:rgba(51,22,19,.88); backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(224,221,216,.1);
+  }
+  .nav-inner { display:flex; align-items:center; justify-content:space-between; height:74px; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:-.01em; font-size:20px; }
+  .brand svg { display:block; }
+  .nav-links { display:flex; align-items:center; gap:30px; font-size:15.5px; }
+  .nav-links a { color:var(--ks-cream-dim); transition:color .2s; }
+  .nav-links a:hover { color:var(--ks-cream); }
+  .nav-cta {
+    background:var(--ks-orange); color:#fff !important; padding:11px 20px; border-radius:999px;
+    font-weight:600; font-size:15px; transition:transform .15s, background .2s;
+  }
+  .nav-cta:hover { background:#ff6a2c; transform:translateY(-1px); }
+  @media(max-width:860px){ .nav-links a:not(.nav-cta){ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero { overflow:hidden; background:
+      radial-gradient(ellipse 70% 90% at 92% 88%, rgba(234,89,30,.55) 0%, rgba(139,46,16,.35) 32%, rgba(51,22,19,0) 66%),
+      var(--ks-brown); }
+  .hero-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center; padding:84px 0 76px; }
+  .eyebrow { display:inline-block; font-size:16px; color:var(--ks-orange); font-weight:600; margin-bottom:20px; }
+  h1.hero-title { font-size:clamp(38px,5vw,62px); line-height:1.04; font-weight:800; letter-spacing:-.025em; color:var(--ks-cream); }
+  h1.hero-title .accent { color:var(--ks-orange); }
+  .hero-sub { font-size:19px; color:var(--ks-cream-dim); margin:26px 0 34px; max-width:560px; }
+  .hero-actions { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .btn-primary {
+    background:var(--ks-orange); color:#fff; padding:17px 34px; border-radius:999px;
+    font-weight:700; font-size:17px; transition:transform .15s, box-shadow .2s;
+    box-shadow:0 10px 30px -10px rgba(234,89,30,.7);
+  }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 16px 40px -12px rgba(234,89,30,.85); }
+  .btn-ghost { color:var(--ks-cream); font-weight:600; font-size:16px; border-bottom:1px solid rgba(224,221,216,.4); padding-bottom:3px; }
+  .hero-trust { margin-top:30px; font-size:14.5px; color:var(--ks-cream-dim); display:flex; align-items:center; gap:10px; }
+  .hero-trust .dot { width:7px; height:7px; border-radius:50%; background:var(--ks-orange); box-shadow:0 0 0 4px rgba(234,89,30,.18); }
+  /* portrait */
+  .portrait { position:relative; }
+  .portrait .frame {
+    aspect-ratio:4/5; border-radius:18px; overflow:hidden;
+    background:linear-gradient(145deg,#4a241f,#2a120f);
+    border:1px solid rgba(224,221,216,.14);
+    display:flex; align-items:flex-end; justify-content:center;
+    box-shadow:0 30px 60px -24px rgba(0,0,0,.6);
+  }
+  .frame .photo { width:100%; height:100%; object-fit:cover; object-position:center top; filter:grayscale(1) contrast(1.03); display:block; }
+  .portrait .frame .ph { text-align:center; color:var(--ks-cream-dim); padding:28px; font-size:14px; }
+  .portrait .frame .ph .big { font-size:54px; opacity:.5; margin-bottom:8px; }
+  .portrait .badge {
+    position:absolute; left:-18px; bottom:34px; background:var(--ks-cream); color:var(--ks-brown);
+    padding:14px 18px; border-radius:14px; box-shadow:0 18px 40px -16px rgba(0,0,0,.5); max-width:210px;
+  }
+  .portrait .badge b { display:block; font-size:21px; color:var(--ks-orange); font-weight:800; line-height:1.05; }
+  .portrait .badge span { font-size:13px; line-height:1.3; display:block; margin-top:6px; }
+  @media(max-width:860px){ .hero-grid{ grid-template-columns:1fr; gap:36px; padding:56px 0 50px; } .portrait{ max-width:360px; } }
+
+  /* ---------- TRUST BAR ---------- */
+  .trustbar { background:#2a120f; border-top:1px solid rgba(224,221,216,.08); border-bottom:1px solid rgba(224,221,216,.08); }
+  .trustbar .wrap { padding:26px 28px; }
+  .trustbar p { text-align:center; font-size:15px; color:var(--ks-cream-dim); margin-bottom:16px; }
+  .marquee { overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%); mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%); }
+  .marquee-track { display:flex; align-items:center; width:max-content; animation:ks-scroll 32s linear infinite; }
+  .marquee-track .logo-chip { margin-right:16px; flex:0 0 auto; }
+  .marquee:hover .marquee-track { animation-play-state:paused; }
+  @keyframes ks-scroll { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  @media(prefers-reduced-motion:reduce){ .marquee-track{ animation:none; } }
+  .logo-chip { background:var(--ks-cream); border-radius:12px; height:68px; min-width:148px; padding:0 26px; display:flex; align-items:center; justify-content:center; }
+  .logo-chip img { max-height:32px; max-width:150px; width:auto; object-fit:contain; display:block; }
+  .logo-chip img.sq { max-height:56px; max-width:56px; }
+  .logo-chip .logo-text { color:var(--ks-brown); font-size:25px; font-weight:700; letter-spacing:-.02em; }
+  .logo-text.maven { font-family:'Playfair Display',serif; color:#2a27e0; font-weight:600; font-size:30px; letter-spacing:0; }
+  .logo-text.kasadini { font-family:'Playfair Display',serif; color:var(--ks-brown); font-weight:600; font-size:26px; letter-spacing:.04em; }
+  @media(max-width:860px){ .logo-chip{ height:58px; min-width:120px; padding:0 18px; } .logo-chip img{ max-height:26px; max-width:118px; } }
+
+  /* ---------- SECTION SHELL ---------- */
+  .pad { padding:92px 0; }
+  .section-head { text-align:center; max-width:720px; margin:0 auto 56px; }
+  .section-head .kick { color:var(--ks-orange); font-weight:600; font-size:16px; }
+  .section-head h2 { font-size:clamp(30px,3.6vw,44px); font-weight:800; letter-spacing:-.02em; color:var(--ks-cream); margin:14px 0 14px; line-height:1.08; }
+  .section-head p { color:var(--ks-cream-dim); font-size:18px; }
+
+  /* ---------- RESULTS ---------- */
+  .results { background:#2a120f; }
+  .rcard { background:var(--ks-brown-soft); border:1px solid rgba(224,221,216,.1); border-radius:18px; padding:34px 30px; }
+  .rcard .rhead { display:flex; align-items:center; flex-wrap:wrap; gap:10px 12px; margin-bottom:10px; }
+  .rcard .rco { font-size:20px; font-weight:700; color:var(--ks-cream); }
+  .rcard .role { font-size:13px; font-weight:700; color:var(--ks-orange); background:rgba(234,89,30,.14); border:1px solid rgba(234,89,30,.35); border-radius:999px; padding:3px 12px; }
+  .rcard p { color:var(--ks-cream-dim); font-size:16px; max-width:62ch; }
+  .rcard.lead { padding:40px 40px 36px; margin-bottom:24px; }
+  .rstats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin-top:30px; padding-top:28px; border-top:1px solid rgba(224,221,216,.12); }
+  .rstats .metric { font-size:44px; font-weight:800; color:var(--ks-cream); letter-spacing:-.02em; line-height:1.05; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .rstats .metric.hi { color:var(--ks-orange); }
+  .rstats .lbl { font-size:14.5px; color:var(--ks-cream-dim); margin-top:6px; }
+  .rgrid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+  @media(max-width:860px){ .rgrid2, .rstats { grid-template-columns:1fr; } .rstats .metric { font-size:38px; } .rcard.lead { padding:32px 26px; } }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .tsection { background:var(--ks-cream); color:var(--ks-brown); }
+  .tsection .section-head h2 { color:var(--ks-brown); }
+  .tsection .section-head p { color:rgba(51,22,19,.7); }
+  .tgrid { display:grid; grid-template-columns:repeat(2,1fr); gap:26px; }
+  .tcard {
+    background:#fff; border:1px solid rgba(51,22,19,.08); border-radius:18px; padding:32px 30px;
+    display:flex; flex-direction:column; box-shadow:0 14px 34px -22px rgba(51,22,19,.3);
+  }
+  .tcard .quote-mark { font-size:52px; line-height:.6; color:var(--ks-orange); font-weight:800; height:28px; }
+  .tcard blockquote { font-size:16.5px; color:#3a1e1a; margin:10px 0 22px; flex:1; }
+  .tcard .who { display:flex; align-items:center; gap:14px; border-top:1px solid rgba(51,22,19,.1); padding-top:18px; }
+  .tcard .avatar { width:46px; height:46px; border-radius:50%; background:var(--ks-brown); color:var(--ks-cream); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:17px; flex-shrink:0; }
+  .tcard .who-logo { width:108px; min-width:108px; height:56px; display:flex; align-items:center; justify-content:flex-start; border-right:1px solid rgba(51,22,19,.12); padding-right:18px; margin-right:2px; }
+  .tcard .who-logo img { max-height:30px; max-width:104px; width:auto; object-fit:contain; display:block; }
+  .tcard .who-logo img.sq { max-height:54px; max-width:54px; }
+  .tcard .who-logo .logo-text.maven { font-size:24px; color:#2a27e0; }
+  .tcard .who b { display:block; font-size:15.5px; color:var(--ks-brown); }
+  .tcard .who span { font-size:13.5px; color:rgba(51,22,19,.6); }
+  @media(max-width:760px){ .tgrid{ grid-template-columns:1fr; } }
+  .tmore { text-align:center; margin-top:34px; }
+  .tmore a { color:var(--ks-orange-deep); font-weight:700; font-size:15.5px; text-decoration:none; border-bottom:1px solid rgba(139,46,16,.35); padding-bottom:2px; }
+  .tmore a:hover { color:var(--ks-orange); border-color:var(--ks-orange); }
+
+  /* ---------- SERVICES ---------- */
+  .scard-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .scard { background:var(--ks-brown-soft); border:1px solid rgba(224,221,216,.1); border-radius:18px; padding:34px 30px; transition:transform .2s, border-color .2s; }
+  .scard:hover { transform:translateY(-4px); border-color:rgba(234,89,30,.5); }
+  .scard .ic { width:54px; height:54px; border-radius:14px; background:rgba(234,89,30,.14); display:flex; align-items:center; justify-content:center; margin-bottom:22px; }
+  .scard .fig { width:150px; aspect-ratio:5/4; margin:-10px 0 14px -14px; }
+  .scard .fig iframe { width:100%; height:100%; border:0; display:block; background:transparent; }
+  .scard h3 { font-size:22px; font-weight:700; color:var(--ks-cream); margin-bottom:12px; }
+  .scard p { color:var(--ks-cream-dim); font-size:16px; }
+  .scard .demo-link { display:inline-block; margin-top:16px; color:var(--ks-orange); font-weight:600; font-size:15px; border-bottom:1px solid rgba(234,89,30,.4); padding-bottom:2px; transition:border-color .2s; }
+  .scard .demo-link:hover { border-color:var(--ks-orange); }
+  @media(max-width:860px){ .scard-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- STEPS ---------- */
+  .steps { background:#2a120f; }
+  .results + .steps { border-top:1px solid rgba(224,221,216,.1); }
+  .step-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; counter-reset:step; }
+  .step { position:relative; padding-top:14px; }
+  .step .num { font-size:15px; font-weight:800; color:var(--ks-brown); background:var(--ks-orange); width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:20px; }
+  .step h3 { font-size:21px; color:var(--ks-cream); margin-bottom:10px; font-weight:700; }
+  .step p { color:var(--ks-cream-dim); font-size:16px; }
+  @media(max-width:860px){ .step-grid{ grid-template-columns:1fr; gap:22px; } }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:48px; align-items:center; }
+  .about-photo .frame { aspect-ratio:4/5; border-radius:18px; overflow:hidden; background:linear-gradient(145deg,#4a241f,#2a120f); border:1px solid rgba(224,221,216,.14); display:flex; align-items:center; justify-content:center; color:var(--ks-cream-dim); font-size:14px; text-align:center; }
+  .about-photo .frame .photo { filter:none; object-position:center; }
+  .about-text h2 { font-size:clamp(28px,3.4vw,40px); font-weight:800; letter-spacing:-.02em; margin-bottom:18px; color:var(--ks-cream); }
+  .about-text p { color:var(--ks-cream-dim); font-size:17px; margin-bottom:16px; }
+  .about-text .sig { margin-top:10px; font-size:15px; color:var(--ks-orange); font-weight:600; }
+  @media(max-width:860px){ .about-grid{ grid-template-columns:1fr; gap:30px; } .about-photo{ max-width:300px; } }
+
+  /* ---------- CTA / CONTACT ---------- */
+  .cta { background:
+      radial-gradient(ellipse 60% 90% at 85% 15%, rgba(234,89,30,.5) 0%, rgba(139,46,16,.3) 34%, rgba(51,22,19,0) 66%),
+      var(--ks-brown); }
+  .cta-inner { display:grid; grid-template-columns:1fr 1fr; gap:54px; align-items:start; }
+  .cta-copy h2 { font-size:clamp(30px,3.8vw,46px); font-weight:800; letter-spacing:-.02em; line-height:1.08; color:var(--ks-cream); margin-bottom:20px; }
+  .cta-copy p { color:var(--ks-cream-dim); font-size:18px; margin-bottom:26px; }
+  .cta-list { list-style:none; display:flex; flex-direction:column; gap:14px; }
+  .cta-list li { display:flex; align-items:center; gap:12px; font-size:16.5px; color:var(--ks-cream); }
+  .cta-list .chk { color:var(--ks-orange); font-weight:800; }
+  .form { background:var(--ks-cream); border-radius:20px; padding:34px 32px; color:var(--ks-brown); box-shadow:0 30px 60px -28px rgba(0,0,0,.6); }
+  .form h3 { font-size:22px; font-weight:700; margin-bottom:6px; }
+  .form .fnote { font-size:14px; color:rgba(51,22,19,.65); margin-bottom:22px; }
+  .field { margin-bottom:16px; }
+  .field label { display:block; font-size:13.5px; font-weight:600; margin-bottom:6px; color:#3a1e1a; }
+  .field input, .field textarea { width:100%; border:1px solid rgba(51,22,19,.2); border-radius:10px; padding:13px 14px; font-family:var(--font); font-size:15.5px; background:#fff; color:var(--ks-brown); }
+  .field input:focus, .field textarea:focus { outline:none; border-color:var(--ks-orange); box-shadow:0 0 0 3px rgba(234,89,30,.15); }
+  .form button { width:100%; background:var(--ks-orange); color:#fff; border:none; padding:16px; border-radius:999px; font-family:var(--font); font-weight:700; font-size:17px; cursor:pointer; transition:background .2s; margin-top:6px; }
+  .form button:hover { background:#ff6a2c; }
+  @media(max-width:860px){ .cta-inner{ grid-template-columns:1fr; gap:34px; } }
+
+  /* ---------- FOOTER ---------- */
+  footer { background:#210d0b; border-top:1px solid rgba(224,221,216,.1); padding:54px 0 36px; }
+  .foot-grid { display:flex; justify-content:space-between; flex-wrap:wrap; gap:28px; margin-bottom:34px; }
+  .foot-brand { max-width:300px; }
+  .foot-brand .brand { margin-bottom:14px; }
+  .foot-brand p { color:var(--ks-cream-dim); font-size:14.5px; }
+  .foot-col h4 { font-size:15px; font-weight:600; color:var(--ks-cream-dim); margin-bottom:12px; }
+  .foot-link { display:block; background:none; border:0; padding:0; font:inherit; font-size:15px; color:var(--ks-cream); opacity:.8; margin-bottom:10px; cursor:pointer; text-align:left; transition:opacity .2s, color .2s; }
+  .foot-link:hover { opacity:1; color:var(--ks-orange); }
+  .foot-link:focus-visible, .golf-btn:focus-visible, .golf-close:focus-visible { outline:2px solid var(--ks-orange); outline-offset:3px; }
+  dialog.golf { max-width:440px; width:calc(100% - 40px); border:1px solid rgba(224,221,216,.14); border-radius:18px; padding:32px 28px 28px; background:var(--ks-brown-soft); color:var(--ks-cream); }
+  dialog.golf::backdrop { background:rgba(20,8,6,.7); }
+  .golf h3 { font-size:22px; font-weight:700; margin:0 28px 12px 0; line-height:1.25; }
+  .golf p { color:var(--ks-cream-dim); font-size:16px; line-height:1.6; margin-bottom:22px; }
+  .golf-btn { display:inline-block; background:var(--ks-orange); color:#fff; font-weight:700; padding:12px 22px; border-radius:999px; transition:background .2s; }
+  .golf-btn:hover { background:#ff6a2c; }
+  .golf-close { position:absolute; top:14px; right:16px; background:none; border:0; color:var(--ks-cream-dim); font-size:26px; line-height:1; cursor:pointer; padding:4px; }
+  .foot-col a { display:block; color:var(--ks-cream); opacity:.8; font-size:15px; margin-bottom:10px; transition:opacity .2s, color .2s; }
+  .foot-col a:hover { opacity:1; color:var(--ks-orange); }
+  .foot-bottom { border-top:1px solid rgba(224,221,216,.1); padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; color:var(--ks-cream-dim); font-size:13.5px; }
+
+  /* draft ribbon */
+</style>
+<style>
+  .legal { padding:72px 0 96px; }
+  .legal .wrap { max-width:760px; }
+  .legal h1 { font-size:clamp(30px,3.6vw,44px); font-weight:800; letter-spacing:-.02em; color:var(--ks-cream); margin-bottom:28px; line-height:1.1; }
+  .legal h2 { font-size:20px; font-weight:700; color:var(--ks-cream); margin:36px 0 12px; }
+  .legal p, .legal li { color:var(--ks-cream-dim); font-size:16px; line-height:1.7; }
+  .legal p { margin-bottom:14px; }
+  .legal ul { margin:0 0 14px 20px; }
+  .legal li { margin-bottom:6px; }
+  .legal strong { color:var(--ks-cream); }
+  .legal a { color:var(--ks-orange); text-decoration:underline; text-underline-offset:3px; }
+  .legal .legal-sub { font-size:17px; margin-top:-16px; margin-bottom:24px; }
+</style>
+</head>
+<body>
+<!-- ===== NAV ===== -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12.76 12.76" width="30" height="30" aria-label="KarlSch">
+        <rect x="1.71" y=".44" width="3.2" height="11.87" rx=".56" ry=".56" fill="#EA591E"/>
+        <path d="M10.46,6.11h-2.01s-.05,0-.07,0l2.59-4.81c.21-.39-.07-.87-.52-.87h-2.01c-.22,0-.41.12-.52.31l-2.71,5.03c-.21.39.07.87.52.87h2.01s.05,0,.07,0l-2.59,4.81c-.21.39.07.87.52.87h2.01c.22,0,.41-.12.52-.31l2.71-5.03c.21-.39-.07-.87-.52-.87Z" fill="#EA591E"/>
+      </svg>
+      <span>Karl&nbsp;Schedlberger</span>
+    </a>
+    <nav class="nav-links">
+      <a href="/#leistungen">Was ich mache</a>
+      <a href="/#referenzen">Referenzen</a>
+      <a href="/#ueber">Über mich</a>
+      <a href="/#kontakt" class="nav-cta">Erstgespräch</a>
+    </nav>
+  </div>
+</header>
+<main class="legal"><div class="wrap">
+<h1>Datenschutzerklärung</h1>
+<h2>1. Allgemeines</h2>
+<p>Der Schutz deiner persönlichen Daten ist uns ein besonderes Anliegen. Wir verarbeiten deine Daten ausschließlich auf Grundlage der gesetzlichen Bestimmungen (DSGVO, TKG 2003).</p>
+<p><strong>Verantwortlicher für die Datenverarbeitung:</strong><br>
+KarlSch GmbH<br>
+Mag. Karl Schedlberger, MBA<br>
+Wagramer Straße 34/3/6<br>
+1220 Wien, Österreich<br>
+E-Mail: <a href="mailto:karl@karlsch.at">karl@karlsch.at</a></p>
+<h2>2. Zweck der Datenverarbeitung</h2>
+<p>Wir verarbeiten die Daten, die du uns im Rahmen einer Anfrage oder einer Geschäftsbeziehung zur Verfügung stellst (z. B. Name, E-Mail-Adresse, Telefonnummer), um:</p>
+<ul>
+  <li>Deine Anfragen zu beantworten.</li>
+  <li>Unsere Beratungs- und Coaching-Dienstleistungen (Unternehmensberatung, Personal Finance Coaching) zu erbringen.</li>
+  <li>Vorvertragliche Maßnahmen durchzuführen (Angebotserstellung).</li>
+</ul>
+<h2>3. Speicherdauer</h2>
+<p>Wir speichern deine Daten nur so lange, wie es für die Erfüllung unserer vertraglichen bzw. gesetzlichen Verpflichtungen (z. B. steuerrechtliche Aufbewahrungspflicht von 7 Jahren) erforderlich ist oder solange berechtigte Interessen unsererseits bestehen.</p>
+<h2>4. Datenübermittlung</h2>
+<p>Deine Daten werden von uns nicht an Dritte weitergegeben, es sei denn, dies ist zur Vertragserfüllung notwendig (z. B. an Steuerberater oder Banken im Rahmen der Abwicklung) oder wir sind gesetzlich dazu verpflichtet.</p>
+<h2>5. Web-Analyse &amp; Cookies</h2>
+<p>Auf unserer Website verwenden wir Schriftarten von Adobe Fonts (Adobe Systems Incorporated). Beim Aufruf der Seite lädt dein Browser die benötigten Webfonts direkt von Adobe, um Texte korrekt darzustellen. Dabei kann deine IP-Adresse an Adobe übermittelt werden. Weitere Informationen findest du in der Datenschutzerklärung von Adobe.</p>
+<h2>6. Eingebettete YouTube-Videos</h2>
+<p>Auf unserer Website binden wir Videos von YouTube ein. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Wir nutzen dafür den erweiterten Datenschutzmodus (youtube-nocookie.com). Erst wenn du ein Video abspielst, wird eine Verbindung zu den Servern von YouTube hergestellt. Dabei können unter anderem deine IP-Adresse und die aufgerufene Seite an Google übermittelt werden, auch in die USA. Rechtsgrundlage ist unser berechtigtes Interesse an einer ansprechenden Darstellung unserer Inhalte (Art. 6 Abs. 1 lit. f DSGVO). Mehr dazu in der Datenschutzerklärung von Google: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></p>
+<h2>7. Links zu sozialen Netzwerken</h2>
+<p>Wir verlinken auf unsere Profile bei YouTube, Instagram und LinkedIn. Das sind einfache Links: Daten werden erst übertragen, wenn du einen Link anklickst und die Plattform besuchst. Dort gelten die Datenschutzbestimmungen des jeweiligen Anbieters.</p>
+<h2>8. Deine Rechte</h2>
+<p>Dir stehen grundsätzlich die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerruf und Widerspruch zu. Wenn du glaubst, dass die Verarbeitung deiner Daten gegen das Datenschutzrecht verstößt, kannst du dich bei uns (<a href="mailto:karl@karlsch.at">karl@karlsch.at</a>) oder bei der österreichischen Datenschutzbehörde beschweren.</p>
+</div></main>
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12.76 12.76" width="26" height="26" aria-label="KarlSch">
+            <rect x="1.71" y=".44" width="3.2" height="11.87" rx=".56" ry=".56" fill="#EA591E"/>
+            <path d="M10.46,6.11h-2.01s-.05,0-.07,0l2.59-4.81c.21-.39-.07-.87-.52-.87h-2.01c-.22,0-.41.12-.52.31l-2.71,5.03c-.21.39.07.87.52.87h2.01s.05,0,.07,0l-2.59,4.81c-.21.39.07.87.52.87h2.01c.22,0,.41-.12.52-.31l2.71-5.03c.21-.39-.07-.87-.52-.87Z" fill="#EA591E"/>
+          </svg>
+          <span>Karl&nbsp;Schedlberger</span>
+        </a>
+        <p>Fractional CFO, Finanz-Sparring &amp; KI-Automatisierung. Wien, Österreich.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navigation</h4>
+        <a href="/#leistungen">Was ich mache</a>
+        <a href="/#referenzen">Referenzen</a>
+        <a href="/#ueber">Über mich</a>
+        <a href="/#kontakt">Kontakt</a>
+      </div>
+      <div class="foot-col">
+        <h4>Mehr</h4>
+        <button type="button" class="foot-link" data-open-golf>Golf-Community</button>
+        <a href="/impressum/">Impressum</a>
+        <a href="/datenschutz/">Datenschutz</a>
+        <a href="/agb/">AGB</a>
+      </div>
+      <div class="foot-col">
+        <h4>Kontakt</h4>
+        <a href="/#kontakt">Erstgespräch anfragen</a>
+        <a href="https://www.linkedin.com/in/karl-schedlberger/">LinkedIn</a>
+        <a href="https://www.karlsch.at">karlsch.at</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 KarlSch GmbH · karlsch.at</span>
+      <span>Fractional CFO · Finanz-Sparring · KI-Automatisierung</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
