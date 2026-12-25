@@ -213,13 +213,20 @@
   .foot-link { display:block; background:none; border:0; padding:0; font:inherit; font-size:15px; color:var(--ks-cream); opacity:.8; margin-bottom:10px; cursor:pointer; text-align:left; transition:opacity .2s, color .2s; }
   .foot-link:hover { opacity:1; color:var(--ks-orange); }
   .foot-link:focus-visible, .golf-btn:focus-visible, .golf-close:focus-visible { outline:2px solid var(--ks-orange); outline-offset:3px; }
-  dialog.golf { max-width:440px; width:calc(100% - 40px); border:1px solid rgba(224,221,216,.14); border-radius:18px; padding:32px 28px 28px; background:var(--ks-brown-soft); color:var(--ks-cream); }
+  dialog.golf { margin:auto; max-width:440px; width:calc(100% - 40px); border:1px solid rgba(224,221,216,.14); border-radius:18px; padding:32px 28px 28px; background:var(--ks-brown-soft); color:var(--ks-cream); }
   dialog.golf::backdrop { background:rgba(20,8,6,.7); }
   .golf h3 { font-size:22px; font-weight:700; margin:0 28px 12px 0; line-height:1.25; }
   .golf p { color:var(--ks-cream-dim); font-size:16px; line-height:1.6; margin-bottom:22px; }
   .golf-btn { display:inline-block; background:var(--ks-orange); color:#fff; font-weight:700; padding:12px 22px; border-radius:999px; transition:background .2s; }
   .golf-btn:hover { background:#ff6a2c; }
-  .golf-close { position:absolute; top:14px; right:16px; background:none; border:0; color:var(--ks-cream-dim); font-size:26px; line-height:1; cursor:pointer; padding:4px; }
+  .golf-form label { display:block; font-size:14px; font-weight:600; color:var(--ks-cream); margin-bottom:6px; }
+  .golf-form input:not([type=hidden]):not(.hp) { width:100%; border:1px solid rgba(224,221,216,.18); background:var(--ks-brown); color:var(--ks-cream); border-radius:10px; padding:12px 14px; font:inherit; font-size:15.5px; margin-bottom:14px; }
+  .golf-form input:focus-visible { outline:2px solid var(--ks-orange); outline-offset:1px; }
+  .golf-form .hp { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+  .golf-form button { border:0; cursor:pointer; font:inherit; font-weight:700; margin-top:4px; }
+  .golf-form button:disabled { opacity:.7; cursor:wait; }
+  .golf-status { color:var(--ks-cream-dim); font-size:15px; line-height:1.5; margin:12px 0 0 !important; }
+  .golf-status:empty { display:none; }  .golf-close { position:absolute; top:14px; right:16px; background:none; border:0; color:var(--ks-cream-dim); font-size:26px; line-height:1; cursor:pointer; padding:4px; }
   .foot-col a { display:block; color:var(--ks-cream); opacity:.8; font-size:15px; margin-bottom:10px; transition:opacity .2s, color .2s; }
   .foot-col a:hover { opacity:1; color:var(--ks-orange); }
   .foot-bottom { border-top:1px solid rgba(224,221,216,.1); padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; color:var(--ks-cream-dim); font-size:13.5px; }
@@ -539,9 +546,19 @@
 <dialog class="golf" id="golf" aria-labelledby="golf-title">
   <button type="button" class="golf-close" data-close-golf aria-label="Schließen">×</button>
   <h3 id="golf-title">Golf-Community: 2 gegen 2 Scramble</h3>
-  <p>Unternehmer und alle, die Spaß am Golf haben, spielen ungezwungen zu viert, in und um Wien. Jedes HCP spielt mit. Organisiert wird alles in unserer WhatsApp-Community.</p>
-  <!-- WHATSAPP-LINK: Einladungslink der Community hier eintragen -->
-  <a class="golf-btn" href="#" target="_blank" rel="noopener">Zur WhatsApp-Community</a>
+  <p>Unternehmer und alle, die Spaß am Golf haben, spielen ungezwungen zu viert, in und um Wien. Jedes HCP spielt mit. Start im Frühjahr 2027, merk dich jetzt vor.</p>
+  <!-- Ab Frühjahr 2027: Formular durch den WhatsApp-Einladungslink ersetzen -->
+  <form class="golf-form" id="golf-form" action="https://formspree.io/f/mrpkrenz" method="POST">
+    <label for="g-name">Name</label>
+    <input id="g-name" name="name" type="text" autocomplete="name" required>
+    <label for="g-mail">E-Mail</label>
+    <input id="g-mail" name="email" type="email" autocomplete="email" required>
+    <input type="hidden" name="_subject" value="Golf vormerken">
+    <input type="hidden" name="anfrage" value="Golf-Community vormerken">
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+    <button type="submit" class="golf-btn">Vormerken</button>
+    <p class="golf-status" role="status" aria-live="polite"></p>
+  </form>
 </dialog>
 <script>
   (function(){
@@ -549,6 +566,19 @@
     document.querySelectorAll('[data-open-golf]').forEach(function(b){ b.addEventListener('click',function(){ d.showModal(); }); });
     d.querySelector('[data-close-golf]').addEventListener('click',function(){ d.close(); });
     d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+    var g=document.getElementById('golf-form'); if(!g||!window.fetch) return;
+    var gs=g.querySelector('.golf-status'), gb=g.querySelector('button');
+    g.addEventListener('submit',function(e){
+      e.preventDefault(); gb.disabled=true; gb.textContent='Wird gesendet …'; gs.textContent='';
+      fetch(g.action,{method:'POST',body:new FormData(g),headers:{'Accept':'application/json'}}).then(function(r){
+        if(!r.ok) throw 0;
+        g.querySelectorAll('label,input,button').forEach(function(el){ el.hidden=true; });
+        gs.textContent='Danke, du bist vorgemerkt. Zum Start im Frühjahr bekommst du den Link zur WhatsApp-Community.';
+      }).catch(function(){
+        gb.disabled=false; gb.textContent='Vormerken';
+        gs.textContent='Das hat nicht geklappt. Schreib mir bitte an karl@karlsch.at.';
+      });
+    });
   })();
 </script>
 </body>
