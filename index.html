@@ -3,8 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex">
-<title>Karl Schedlberger — Fractional CFO & KI-Automatisierung</title>
+<meta name="description" content="Fractional CFO, Finanz-Sparring und KI-Automatisierung für Unternehmen ab 7-stelligem Umsatz. Mehr Gewinn durch Finanzführung auf Führungsebene. Wien.">
+<link rel="canonical" href="https://www.karlsch.at/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.karlsch.at/">
+<meta property="og:title" content="Karl Schedlberger — Fractional CFO & KI-Automatisierung">
+<meta property="og:description" content="Ich finde mit dir, wo in deinen Zahlen Gewinn liegen bleibt, und automatisiere, was dich heute Zeit kostet.">
+<meta property="og:image" content="https://www.karlsch.at/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="ulod22ZyGYwoXPn0DKjgGfmYWxf9LN5YEAZQjEzz93U"><title>Karl Schedlberger — Fractional CFO & KI-Automatisierung</title>
 <!-- Early Sans über Adobe Fonts, dasselbe Kit wie auf karlsch.at (lizenziert über Adobe) -->
 <link rel="stylesheet" href="https://use.typekit.net/ufk0abh.css">
 <style>
@@ -328,7 +338,7 @@
         <div class="fig"><iframe src="figuren/figur.html?name=band" title="Figur KI-Automatisierung" loading="lazy" scrolling="no" tabindex="-1"></iframe></div>
         <h3>KI-Automatisierung</h3>
         <p>Dashboards, Rechnungsprozesse, Warn-Systeme: Die Arbeit läuft von selbst – und meldet sich bei dir, wenn's wirklich zählt.</p>
-        <a href="https://www.karlsch.at/demo" class="demo-link">Die drei Tools live ausprobieren</a>
+        <a href="https://kadez1988.github.io/karlsch-demos/demo.html" class="demo-link">Die drei Tools live ausprobieren</a>
       </div>
     </div>
   </div>
@@ -532,7 +542,7 @@
         <h4>Kontakt</h4>
         <a href="#kontakt">Erstgespräch anfragen</a>
         <a href="https://www.linkedin.com/in/karl-schedlberger/">LinkedIn</a>
-        <a href="https://www.karlsch.at">karlsch.at</a>
+        <a href="mailto:karl@karlsch.at">karl@karlsch.at</a>
       </div>
     </div>
     <div class="foot-bottom">
@@ -566,6 +576,7 @@
     document.querySelectorAll('[data-open-golf]').forEach(function(b){ b.addEventListener('click',function(){ d.showModal(); }); });
     d.querySelector('[data-close-golf]').addEventListener('click',function(){ d.close(); });
     d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+    if(/[?&]golf\b/.test(location.search)) d.showModal();
     var g=document.getElementById('golf-form'); if(!g||!window.fetch) return;
     var gs=g.querySelector('.golf-status'), gb=g.querySelector('button');
     g.addEventListener('submit',function(e){

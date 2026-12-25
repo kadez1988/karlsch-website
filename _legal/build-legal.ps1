@@ -36,6 +36,7 @@ foreach ($p in $pages.Keys) {
   $content = [IO.File]::ReadAllText("$PSScriptRoot\$p.html")
   $h = $head -replace '(?s)<title>.*?</title>', "<title>$($pages[$p]) — Karl Schedlberger</title>"
   $h = $h -replace '(?s)<meta name="description"[^>]*>', ''
+  $h = $h.Replace('<link rel="canonical" href="https://www.karlsch.at/">', "<link rel=""canonical"" href=""https://www.karlsch.at/$p/"">").Replace('<meta property="og:url" content="https://www.karlsch.at/">', "<meta property=""og:url"" content=""https://www.karlsch.at/$p/"">")
   $h = $h.Replace('</head>', $extraCss)
   $html = "$h`n<body>`n$nav`n<main class=""legal""><div class=""wrap"">`n$content</div></main>`n$foot`n$golf`n</body>`n</html>`n"
   New-Item -ItemType Directory -Force "$root\$p" | Out-Null
