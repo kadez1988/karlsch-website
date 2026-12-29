@@ -86,7 +86,7 @@ h1 .z { display:block; overflow:hidden; padding-bottom:.13em; margin-bottom:-.13
 
 /* ---------- Ergebnisse ---------- */
 .ergebnisse { padding-top:clamp(80px,12vh,130px); padding-bottom:clamp(90px,14vh,150px); }
-.tafel { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.6fr); gap:clamp(28px,4vw,60px); border:1px solid rgba(233,229,223,.26); border-radius:22px; padding:clamp(22px,2.6vw,36px); }
+.tafel { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.6fr); gap:clamp(28px,4vw,60px); background:var(--dunkel); color:var(--auf-dunkel); border-radius:22px; padding:clamp(22px,2.6vw,36px); }
 .tafel h2 { font-size:clamp(31px,3.2vw,46px); text-wrap:wrap; } .tafel > div > p { margin-top:20px; max-width:24em; color:#C9BEB7; }
 .karten { display:grid; grid-template-columns:1.35fr 1fr 1fr; gap:10px; }
 .karte { border-radius:var(--r); padding:22px; min-height:350px; display:flex; flex-direction:column; justify-content:space-between; gap:22px; transition:transform .35s var(--ease); font-size:16px; line-height:1.45; }
@@ -107,7 +107,6 @@ h1 .z { display:block; overflow:hidden; padding-bottom:.13em; margin-bottom:-.13
 .leist p { font-size:clamp(17px,1.35vw,20px); max-width:33em; }
 
 /* ---------- Werkzeuge ---------- */
-.werk { background:var(--hell); }
 .werk-kopf { display:flex; justify-content:space-between; align-items:flex-end; gap:24px 40px; flex-wrap:wrap; } .werk-kopf p { max-width:27em; }
 .werk-gitter { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.75fr); gap:clamp(24px,4vw,64px); margin-top:clamp(36px,6vh,64px); align-items:center; }
 .wahl { display:flex; flex-direction:column; }
@@ -119,15 +118,22 @@ h1 .z { display:block; overflow:hidden; padding-bottom:.13em; margin-bottom:-.13
 .schirm { position:relative; aspect-ratio:4/3; border-radius:18px; overflow:hidden; background:var(--papier); box-shadow:0 24px 60px -24px rgba(51,22,19,.45); }
 .schirm img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; opacity:0; transform:scale(1.03); transition:opacity .5s,transform .9s var(--ease); } .schirm img.an { opacity:1; transform:none; }
 
+/* Dunkle Abschnitte: Hebel und KI wechseln sich mit den hellen ab */
+.dunkel .leist, .dunkel .leist article, .dunkel .wahl button { border-color:rgba(233,229,223,.28); }
+.dunkel .leist article:hover h3, .dunkel .wahl button:hover b { color:var(--orange); }
+.dunkel .leist p, .dunkel .werk-kopf p { color:#DDD5CD; }
+.dunkel .wahl button b { color:#A8958E; } .dunkel .wahl button[aria-pressed=true] b { color:var(--auf-dunkel); } .dunkel .schirm { box-shadow:none; }
+
 /* ---------- Referenzen ---------- */
 .stimmen { padding:clamp(90px,15vh,160px) 0; }
 .zitate { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:clamp(30px,5vh,54px); }
-.zitate figure { background:var(--papier); color:var(--tinte); border-radius:20px; padding:clamp(22px,2.4vw,34px); display:flex; flex-direction:column; gap:20px; }
+.zitate figure { background:#F6F4F0; color:var(--tinte); border-radius:20px; padding:clamp(22px,2.4vw,34px); display:flex; flex-direction:column; gap:20px; }
 .zitate .logo { height:52px; display:flex; align-items:center; } .zitate .logo img { height:30px; width:auto; max-width:210px; object-fit:contain; mix-blend-mode:multiply; } .zitate .logo img.q { height:52px; }
 .zitate blockquote { font-size:clamp(17px,1.35vw,19.5px); line-height:1.55; text-wrap:wrap; } .zitate figcaption { margin-top:auto; padding-top:16px; border-top:1px solid rgba(51,22,19,.22); font-size:16px; } .zitate figcaption b { display:block; font-weight:620; }
 .mehr { display:inline-block; margin-top:28px; text-underline-offset:5px; text-decoration-color:var(--orange); text-decoration-thickness:2px; }
 
 /* ---------- Ablauf ---------- */
+.ablauf { background:var(--hell); }
 .schritte { list-style:none; counter-reset:s; display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(24px,3.4vw,52px); margin-top:clamp(40px,7vh,72px); }
 .schritte li { counter-increment:s; } .schritte li::before { content:counter(s); display:block; font-size:clamp(84px,10vw,150px); line-height:.8; letter-spacing:-.06em; font-weight:300; color:var(--rost); margin-bottom:26px; }
 .schritte h3 { font-size:28px; margin-bottom:10px; } .schritte p { max-width:25em; }
@@ -215,7 +221,7 @@ footer { background:var(--dunkel); color:#C9BEB7; padding:48px 0; font-size:16px
   <li><img src="/logos/chatarmin.svg" alt=""></li><li><img class="b" src="/logos/brainandbabes.webp" alt=""></li><li><span class="wort" style="color:#2a27e0">maven</span></li><li><img class="q" src="/logos/cyk.svg" alt=""></li><li><img src="/logos/june.svg" alt=""></li><li><img class="q" src="/logos/rake4you.png" alt=""></li><li><img class="b" src="/logos/babetown.png" alt=""></li><li><span class="wort">Kasadini</span></li><li><img class="q" src="/logos/bussiciao.png" alt=""></li>
 </ul></div></div></section>
 
-<section class="block" id="leistungen"><div class="innen">
+<section class="block dunkel" id="leistungen"><div class="innen">
   <h2 class="auf">Drei Hebel für<br>dein Unternehmen</h2>
   <div class="leist">
     <article class="auf"><h3>Finanz-Sparring</h3><p>Sparring auf Augenhöhe: Wir tauschen uns regelmäßig aus, und du bekommst einen neutralen Blick von außen auf deine Zahlen und Entscheidungen.</p></article>
@@ -224,7 +230,7 @@ footer { background:var(--dunkel); color:#C9BEB7; padding:48px 0; font-size:16px
   </div>
 </div></section>
 
-<section class="dunkel stimmen" id="referenzen"><div class="innen">
+<section class="stimmen" id="referenzen"><div class="innen">
   <h2>Was meine Kunden sagen</h2>
   <div class="zitate">
     <figure class="auf"><div class="logo"><img src="/logos/chatarmin.svg" alt="Chatarmin"></div><blockquote>„Karl ist ein absoluter Finance-Fachmann und ich kann jedem Unternehmen empfehlen, mit ihm zusammenzuarbeiten, um Klarheit in P&amp;L-Themen zu bringen, die immer wichtiger werden, je größer eine Firma wird.“</blockquote><figcaption><b>Johannes Mansbart</b>CEO &amp; Founder, Chatarmin</figcaption></figure>
@@ -235,7 +241,7 @@ footer { background:var(--dunkel); color:#C9BEB7; padding:48px 0; font-size:16px
   <a class="mehr" href="https://www.linkedin.com/in/karl-schedlberger/details/recommendations/" target="_blank" rel="noopener">Alle Empfehlungen auf LinkedIn ansehen</a>
 </div></section>
 
-<section class="block werk" id="ki"><div class="innen">
+<section class="block werk dunkel" id="ki"><div class="innen">
   <div class="werk-kopf auf"><h2>KI-Automatisierung?<br>Probier’s aus.</h2><p>So sieht das in der Praxis aus: vier Automatisierungen zum Durchklicken, mit erfundenen Zahlen. Bei dir hängen sie direkt an deinen Systemen.</p></div>
   <div class="werk-gitter auf">
     <div class="wahl" id="wahl">
@@ -249,7 +255,7 @@ footer { background:var(--dunkel); color:#C9BEB7; padding:48px 0; font-size:16px
   </div>
 </div></section>
 
-<section class="dunkel ergebnisse"><div class="innen"><div class="tafel auf">
+<section class="ergebnisse"><div class="innen"><div class="tafel auf">
   <div><h2>Ergebnisse aus der Zusammenarbeit</h2><p>Ein Auszug, als Berater und in eigener Verantwortung als CEO und CFO.</p></div>
   <div class="karten">
     <article class="karte eins"><h3>JUNE, Reformer-Pilates in Wien<small>Fractional CFO seit 2023</small></h3><div class="zahl wort-zahl">Umsatz mehr als verdoppelt</div><dl><div><dt>Zeitraum</dt><dd>2023 bis 2025</dd></div><div><dt>Studios</dt><dd>von 1 auf 2</dd></div><div><dt>Jahresumsatz</dt><dd>7-stellig</dd></div><div><dt>Umsatzrentabilität</dt><dd>über 25 %</dd></div></dl></article>
@@ -258,7 +264,7 @@ footer { background:var(--dunkel); color:#C9BEB7; padding:48px 0; font-size:16px
   </div>
 </div></div></section>
 
-<section class="block"><div class="innen">
+<section class="block ablauf"><div class="innen">
   <h2 class="auf">In drei Schritten<br>zu klaren Zahlen</h2>
   <ol class="schritte">
     <li class="auf"><h3>Erstgespräch</h3><p>Kostenlos &amp; unverbindlich. Wir klären, wo bei dir Potenzial liegt und ob ich der Richtige für dich bin.</p></li>
