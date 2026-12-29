@@ -56,10 +56,10 @@ h2 { font-size:clamp(36px,5vw,72px); }
 .menue { display:none; }
 
 /* ---------- Start ---------- */
-.start { position:relative; min-height:max(620px,calc(100svh - 108px)); overflow:hidden; background:var(--papier); }
+.start { position:relative; min-height:max(620px,calc(100svh - 124px)); overflow:hidden; background:var(--papier); }
 .start .foto { position:absolute; right:0; top:0; bottom:0; width:min(66vw,1050px); -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%); mask-image:linear-gradient(90deg,transparent 0,#000 34%); }
 .start .foto img { width:100%; height:112%; object-fit:cover; object-position:50% 33%; }
-.start .innen { position:relative; min-height:max(620px,calc(100svh - 108px)); display:flex; flex-direction:column; justify-content:space-between; gap:36px; padding-top:clamp(120px,18vh,180px); padding-bottom:clamp(24px,4vh,44px); }
+.start .innen { position:relative; min-height:max(620px,calc(100svh - 124px)); display:flex; flex-direction:column; justify-content:space-between; gap:36px; padding-top:clamp(120px,18vh,180px); padding-bottom:clamp(24px,4vh,44px); }
 h1 { font-size:clamp(46px,7.1vw,108px); line-height:.94; letter-spacing:-.05em; font-weight:660; }
 h1 .z { display:block; overflow:hidden; padding-bottom:.13em; margin-bottom:-.13em; } h1 .z > span { display:block; }
 .start p.lead { font-size:clamp(17px,1.35vw,20px); max-width:25em; margin:26px 0 28px; line-height:1.5; }
@@ -68,9 +68,9 @@ h1 .z { display:block; overflow:hidden; padding-bottom:.13em; margin-bottom:-.13
 .schild b { display:block; font-size:18px; font-weight:600; letter-spacing:-.015em; }
 
 /* ---------- Kunden ---------- */
-.kunden { background:var(--hell); padding:26px 0; display:flex; align-items:center; }
-.kunden h2 { flex:none; font-size:19px; font-weight:600; letter-spacing:-.02em; line-height:1.2; padding:4px clamp(18px,2.4vw,34px) 4px max(var(--rand),calc((100vw - 1440px)/2 + var(--rand))); border-right:1px solid rgba(51,22,19,.28); }
-.lauf { flex:1; min-width:0; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%); mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%); }
+.kunden { background:var(--hell); padding:18px 0 20px; }
+.kunden h2 { text-align:center; font-size:15px; font-weight:500; letter-spacing:0; line-height:1.3; color:#7A635D; margin-bottom:10px; }
+.lauf { overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%); mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%); }
 .band { display:flex; width:max-content; animation:band 76s linear infinite; } .kunden:hover .band { animation-play-state:paused; }
 .kunden ul { list-style:none; display:flex; align-items:center; flex:none; gap:clamp(48px,6vw,88px); padding-right:clamp(48px,6vw,88px); }
 .kunden li { display:grid; place-items:center; height:56px; flex:none; }
@@ -100,6 +100,7 @@ h1 .z { display:block; overflow:hidden; padding-bottom:.13em; margin-bottom:-.13
 
 /* ---------- Leistungen ---------- */
 .block { padding:clamp(90px,15vh,160px) 0; }
+#leistungen h2 { max-width:15em; text-wrap:balance; } .unter { margin-top:22px; font-size:clamp(19px,1.6vw,24px); color:#DDD5CD; }
 .leist { margin-top:clamp(40px,7vh,76px); border-top:1px solid rgba(51,22,19,.3); }
 .leist article { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:14px 40px; align-items:baseline; padding:clamp(26px,4vh,42px) 0; border-bottom:1px solid rgba(51,22,19,.3); }
 .leist h3 { font-size:clamp(32px,4.5vw,66px); letter-spacing:-.045em; transition:transform .5s var(--ease),color .3s; }
@@ -211,7 +212,7 @@ footer { background:var(--dunkel); color:#C9BEB7; padding:48px 0; font-size:16px
   </div>
 </section>
 
-<section class="kunden" aria-labelledby="kt"><h2 id="kt">Ausgewählte<br>Kunden</h2><div class="lauf"><div class="band"><ul>
+<section class="kunden" aria-labelledby="kt"><h2 id="kt">Ausgewählte Kunden</h2><div class="lauf"><div class="band"><ul>
   <li><img src="/logos/chatarmin.svg" alt="Chatarmin"></li><li><img class="b" src="/logos/brainandbabes.webp" alt="Brain &amp; Babes"></li><li><span class="wort" style="color:#2a27e0">maven</span></li><li><img class="q" src="/logos/cyk.svg" alt="CYK Collective"></li><li><img src="/logos/june.svg" alt="June"></li><li><img class="q" src="/logos/rake4you.png" alt="Rake4You"></li><li><img class="b" src="/logos/babetown.png" alt="Babetown"></li><li><span class="wort">Kasadini</span></li><li><img class="q" src="/logos/bussiciao.png" alt="Pizza Bussi Ciao"></li>
 </ul><ul aria-hidden="true">
   <li><img src="/logos/chatarmin.svg" alt=""></li><li><img class="b" src="/logos/brainandbabes.webp" alt=""></li><li><span class="wort" style="color:#2a27e0">maven</span></li><li><img class="q" src="/logos/cyk.svg" alt=""></li><li><img src="/logos/june.svg" alt=""></li><li><img class="q" src="/logos/rake4you.png" alt=""></li><li><img class="b" src="/logos/babetown.png" alt=""></li><li><span class="wort">Kasadini</span></li><li><img class="q" src="/logos/bussiciao.png" alt=""></li>
@@ -222,7 +223,8 @@ footer { background:var(--dunkel); color:#C9BEB7; padding:48px 0; font-size:16px
 </ul></div></div></section>
 
 <section class="block dunkel" id="leistungen"><div class="innen">
-  <h2 class="auf">Drei Hebel für<br>dein Unternehmen</h2>
+  <h2 class="auf">Läuft gut? Woher weißt du, dass nicht mehr drin wäre?</h2>
+  <p class="unter auf">Drei Hebel, an denen wir das rausfinden.</p>
   <div class="leist">
     <article class="auf"><h3>Finanz-Sparring</h3><p>Sparring auf Augenhöhe: Wir tauschen uns regelmäßig aus, und du bekommst einen neutralen Blick von außen auf deine Zahlen und Entscheidungen.</p></article>
     <article class="auf"><h3>Fractional CFO</h3><p>Ich übernehme Reporting, Liquidität und Forecast und finde die Stellen, die dich Geld kosten. So weißt du jederzeit, wo du stehst und wohin es geht.</p></article>
@@ -265,11 +267,11 @@ footer { background:var(--dunkel); color:#C9BEB7; padding:48px 0; font-size:16px
 </div></div></section>
 
 <section class="block ablauf"><div class="innen">
-  <h2 class="auf">In drei Schritten<br>zu klaren Zahlen</h2>
+  <h2 class="auf">In drei Schritten<br>zu mehr Gewinn</h2>
   <ol class="schritte">
-    <li class="auf"><h3>Erstgespräch</h3><p>Kostenlos &amp; unverbindlich. Wir klären, wo bei dir Potenzial liegt und ob ich der Richtige für dich bin.</p></li>
-    <li class="auf"><h3>Analyse</h3><p>Ich arbeite mich in deine Branche ein, vergleiche KPIs und schau mir Kostenstellen und Prozesse an. So finde ich, wo der größte Hebel liegt.</p></li>
-    <li class="auf"><h3>Umsetzung</h3><p>Von Strategie bis Automatisierung, ich setze um. Nicht nur beraten, sondern liefern.</p></li>
+    <li class="auf"><h3>Erstgespräch</h3><p>Kostenlos &amp; unverbindlich. Du sagst mir, wo du hinwillst, und ich schau, wo in deinen Zahlen Geld liegt. Seh ich nichts, wo ich dir was bringe, sag ich dir das auch.</p></li>
+    <li class="auf"><h3>Ziel &amp; Value</h3><p>Ich schau mir deine Zahlen, Kostenstellen und Prozesse an. Dann legen wir gemeinsam fest, was sich ändern soll und wie viel Value dir das bringt.</p></li>
+    <li class="auf"><h3>Umsetzung</h3><p>Von der Strategie bis zur Automatisierung, ich setze um. Nicht nur beraten, sondern liefern.</p></li>
   </ol>
 </div></section>
 

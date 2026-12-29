@@ -56,10 +56,10 @@ h2 { font-size:clamp(36px,5vw,72px); }
 .menue { display:none; }
 
 /* ---------- Start ---------- */
-.start { position:relative; min-height:max(620px,calc(100svh - 108px)); overflow:hidden; background:var(--papier); }
+.start { position:relative; min-height:max(620px,calc(100svh - 124px)); overflow:hidden; background:var(--papier); }
 .start .foto { position:absolute; right:0; top:0; bottom:0; width:min(66vw,1050px); -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%); mask-image:linear-gradient(90deg,transparent 0,#000 34%); }
 .start .foto img { width:100%; height:112%; object-fit:cover; object-position:50% 33%; }
-.start .innen { position:relative; min-height:max(620px,calc(100svh - 108px)); display:flex; flex-direction:column; justify-content:space-between; gap:36px; padding-top:clamp(120px,18vh,180px); padding-bottom:clamp(24px,4vh,44px); }
+.start .innen { position:relative; min-height:max(620px,calc(100svh - 124px)); display:flex; flex-direction:column; justify-content:space-between; gap:36px; padding-top:clamp(120px,18vh,180px); padding-bottom:clamp(24px,4vh,44px); }
 h1 { font-size:clamp(46px,7.1vw,108px); line-height:.94; letter-spacing:-.05em; font-weight:660; }
 h1 .z { display:block; overflow:hidden; padding-bottom:.13em; margin-bottom:-.13em; } h1 .z > span { display:block; }
 .start p.lead { font-size:clamp(17px,1.35vw,20px); max-width:25em; margin:26px 0 28px; line-height:1.5; }
@@ -68,9 +68,9 @@ h1 .z { display:block; overflow:hidden; padding-bottom:.13em; margin-bottom:-.13
 .schild b { display:block; font-size:18px; font-weight:600; letter-spacing:-.015em; }
 
 /* ---------- Kunden ---------- */
-.kunden { background:var(--hell); padding:26px 0; display:flex; align-items:center; }
-.kunden h2 { flex:none; font-size:19px; font-weight:600; letter-spacing:-.02em; line-height:1.2; padding:4px clamp(18px,2.4vw,34px) 4px max(var(--rand),calc((100vw - 1440px)/2 + var(--rand))); border-right:1px solid rgba(51,22,19,.28); }
-.lauf { flex:1; min-width:0; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%); mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%); }
+.kunden { background:var(--hell); padding:18px 0 20px; }
+.kunden h2 { text-align:center; font-size:15px; font-weight:500; letter-spacing:0; line-height:1.3; color:#7A635D; margin-bottom:10px; }
+.lauf { overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%); mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%); }
 .band { display:flex; width:max-content; animation:band 76s linear infinite; } .kunden:hover .band { animation-play-state:paused; }
 .kunden ul { list-style:none; display:flex; align-items:center; flex:none; gap:clamp(48px,6vw,88px); padding-right:clamp(48px,6vw,88px); }
 .kunden li { display:grid; place-items:center; height:56px; flex:none; }
@@ -100,6 +100,7 @@ h1 .z { display:block; overflow:hidden; padding-bottom:.13em; margin-bottom:-.13
 
 /* ---------- Leistungen ---------- */
 .block { padding:clamp(90px,15vh,160px) 0; }
+#leistungen h2 { max-width:15em; text-wrap:balance; } .unter { margin-top:22px; font-size:clamp(19px,1.6vw,24px); color:#DDD5CD; }
 .leist { margin-top:clamp(40px,7vh,76px); border-top:1px solid rgba(51,22,19,.3); }
 .leist article { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:14px 40px; align-items:baseline; padding:clamp(26px,4vh,42px) 0; border-bottom:1px solid rgba(51,22,19,.3); }
 .leist h3 { font-size:clamp(32px,4.5vw,66px); letter-spacing:-.045em; transition:transform .5s var(--ease),color .3s; }
